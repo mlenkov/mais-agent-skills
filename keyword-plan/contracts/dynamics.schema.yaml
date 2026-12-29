@@ -1,0 +1,31 @@
+$schema: "http://json-schema.org/draft-07/schema#"
+title: "data/dynamics.json"
+type: object
+required: [schema_version, months, phrases]
+properties:
+  schema_version: {type: integer, minimum: 1}
+  generated_at: {type: string}
+  months:
+    type: array
+    items: {type: string, pattern: "^\\d{4}-\\d{2}$"}
+  incomplete_months:
+    type: array
+    items: {type: string, pattern: "^\\d{4}-\\d{2}$"}
+  phrases:
+    type: array
+    items:
+      type: object
+      required: [phrase, region_id, values]
+      properties:
+        phrase: {type: string}
+        region_id: {type: integer, minimum: 1}
+        values:
+          type: array
+          items:
+            type: object
+            required: [month, value, status]
+            properties:
+              month: {type: string, pattern: "^\\d{4}-\\d{2}$"}
+              value: {type: [integer, "null"]}
+              status: {type: string, enum: [ok, missing, not_done, incomplete_month]}
+              raw_query_id: {type: [string, "null"]}

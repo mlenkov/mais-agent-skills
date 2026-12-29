@@ -1,0 +1,43 @@
+$schema: "http://json-schema.org/draft-07/schema#"
+title: "products.yaml"
+type: object
+required: [schema_version, status, mode, nodes, evidence]
+properties:
+  schema_version: {type: integer, minimum: 1}
+  status:
+    type: string
+    enum: [done, not_done]
+  mode:
+    type: string
+    enum: [crawl, feed]
+  catalog_url:
+    type: [string, "null"]
+  collected_at:
+    type: [string, "null"]
+  nodes:
+    type: array
+    items:
+      type: object
+      required: [url, title, group, source, status]
+      properties:
+        url: {type: string, pattern: "^https?://"}
+        title: {type: string, minLength: 1}
+        group: {type: string, minLength: 1}
+        parent_group: {type: [string, "null"]}
+        source: {type: string, enum: [crawl, feed, brief]}
+        status: {type: string, enum: [done, not_done]}
+        http_status: {type: [integer, "null"]}
+        error: {type: [string, "null"]}
+  evidence:
+    type: array
+    items:
+      type: object
+      required: [url, title, group, source]
+      properties:
+        url: {type: string, pattern: "^https?://"}
+        title: {type: string}
+        group: {type: string}
+        source: {type: string, enum: [crawl, feed, brief]}
+        fetched_at: {type: [string, "null"]}
+        http_status: {type: [integer, "null"]}
+        note: {type: [string, "null"]}
